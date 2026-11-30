@@ -119,6 +119,10 @@ export const KANNAMANGALA_BRANCH: Branch = LEGACY_BRANCHES.find(
 
 export const BRANCHES: Branch[] = [KANNAMANGALA_BRANCH];
 
+export const OTHER_BRANCHES: Branch[] = LEGACY_BRANCHES.filter(
+  (branch) => branch.id !== 'kannamangala'
+);
+
 export const GALLERY_IMAGES: GalleryImage[] = [
   { id: 1, category: 'Strength', url: '/assets/img13.jpg', title: 'Free Weights Zone' },
   { id: 2, category: 'Cardio', url: '/assets/img18.jpg', title: 'Treadmill Row' },

@@ -3,28 +3,18 @@
 import { motion } from 'framer-motion';
 import { MapPin, Ruler, Play, ExternalLink } from 'lucide-react';
 import SectionHeading from '../SectionHeading/SectionHeading';
-import { KANNAMANGALA_BRANCH } from '@/app/data/constants';
+import { OTHER_BRANCHES } from '@/app/data/constants';
 import styles from './styles.module.css';
 
 export default function Locations() {
-
-    const scrollToPricing = () => {
-        const pricingSection = document.getElementById('pricing');
-        if (pricingSection) {
-            const navHeight = 80;
-            const top = pricingSection.getBoundingClientRect().top + window.scrollY - navHeight;
-            window.scrollTo({ top, behavior: 'smooth' });
-        }
-    };
-
     return (
         <section id="locations" className={styles.section}>
             <div className={styles.container}>
-                <SectionHeading subtitle="7,500 sq.ft of pure fitness in Kannamangala, Bengaluru">
-                    Find Your <span className={styles.highlight}>Pride</span>
+                <SectionHeading subtitle="Phoenix Fitness locations across Bengaluru">
+                    Explore Our <span className={styles.highlight}>Other Branches</span>
                 </SectionHeading>
                 <div className={styles.grid}>
-                    {[KANNAMANGALA_BRANCH].map((branch, i) => (
+                    {OTHER_BRANCHES.map((branch, i) => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0, y: 20 }}
@@ -44,12 +34,12 @@ export default function Locations() {
                             <h4 className={styles.title}>{branch.name}</h4>
                             <p className={styles.address}>{branch.address}</p>
                             <div className={styles.ctaGroup}>
-                                <button
+                                <a
                                     className={styles.cta}
-                                    onClick={scrollToPricing}
+                                    href="https://offers.phoenix-fitness.co/"
                                 >
                                     View Pricing <Play size={16} className={styles.playIcon} />
-                                </button>
+                                </a>
                                 <a
                                     href={branch.mapsUrl}
                                     target="_blank"
@@ -57,15 +47,6 @@ export default function Locations() {
                                     className={styles.ctaLocation}
                                 >
                                     View Location <ExternalLink size={14} />
-                                </a>
-                                <span className={styles.exploreMore}>Explore More</span>
-                                <a
-                                    href="https://offers.phoenix-fitness.co/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={styles.ctaLocation}
-                                >
-                                    Next Room <ExternalLink size={14} />
                                 </a>
                             </div>
                         </motion.div>

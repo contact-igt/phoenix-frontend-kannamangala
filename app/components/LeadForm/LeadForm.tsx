@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useSearchParams } from 'next/navigation';
-import { KANNAMANGALA_BRANCH } from '@/app/data/constants';
 import useUTMSource from '@/app/hooks/useUTMSource';
 import styles from './styles.module.css';
 
@@ -15,6 +14,20 @@ const formSchema = z.object({
 });
 
 type FormData = z.infer<typeof formSchema>;
+
+const UTM_KEYS = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'utm_id',
+] as const;
+
+function getUtmValue(key: (typeof UTM_KEYS)[number], fallback = '') {
+    const queryValue = new URLSearchParams(window.location.search).get(key)?.trim();
+    return queryValue || localStorage.getItem(key)?.trim() || fallback;
+}
 
 interface LeadFormProps {
     title?: string;
@@ -42,51 +55,44 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
             setIsLoading(true);
             setSubmitError(null);
 
-            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-            const clientKey = process.env.NEXT_PUBLIC_PHOENIX_CLIENT_KEY;
+            const appsScriptUrl = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
 
-            if (!apiBaseUrl || !clientKey) {
-                throw new Error("Phoenix Fitness API configuration is missing.");
+            if (!appsScriptUrl) {
+                throw new Error("Lead form configuration is missing.");
             }
 
-            const ipResponse = await fetch("https://api.ipify.org?format=json");
-            if (!ipResponse.ok) {
-                throw new Error("Unable to determine the visitor IP address.");
-            }
-
-            const ipData: { ip?: string } = await ipResponse.json();
-            if (!ipData.ip) {
-                throw new Error("The visitor IP address was not returned.");
-            }
+            const utmValues = Object.fromEntries(
+                UTM_KEYS.map((key) => [
+                    key,
+                    getUtmValue(key, key === 'utm_source' ? 'website' : ''),
+                ])
+            );
 
             const payload = {
                 name: data.name.trim(),
-                mobile_number: `+91 ${data.phone}`,
-                branch: KANNAMANGALA_BRANCH.name,
-                utm_source: localStorage.getItem("utm_source") || "website",
-                ip_address: ipData.ip,
+                mobile_number: `+91${data.phone}`,
+                ...utmValues,
             };
 
-            const response = await fetch(`${apiBaseUrl}/phoenix-fitness/register`, {
+            const response = await fetch(appsScriptUrl, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json",
-                    "X-Client-Key": clientKey,
+                    // Apps Script still reads the JSON body, while text/plain avoids a CORS preflight request.
+                    "Content-Type": "text/plain;charset=utf-8",
                 },
                 body: JSON.stringify(payload),
             });
 
-            if (!response.ok) {
-                let message = "Registration failed. Please try again.";
+            let result: { ok?: boolean; error?: string } | null = null;
 
-                try {
-                    const errorBody = await response.json();
-                    message = errorBody.message || errorBody.error || message;
-                } catch {
-                    // Keep the fallback message when the API does not return JSON.
-                }
+            try {
+                result = await response.json();
+            } catch {
+                // The status check below will surface a useful fallback message.
+            }
 
-                throw new Error(message);
+            if (!response.ok || !result?.ok) {
+                throw new Error(result?.error || "Registration failed. Please try again.");
             }
 
             window.location.assign("/thank-you");

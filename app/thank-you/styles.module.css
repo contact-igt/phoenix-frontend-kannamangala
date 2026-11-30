@@ -184,6 +184,13 @@
 .ctaWrapper {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.ctaWrapper button {
+    border: 0;
+    cursor: pointer;
 }
 
 .ctaButton {

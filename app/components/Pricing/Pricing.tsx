@@ -25,8 +25,8 @@ export default function Pricing() {
                     2026  <span className={styles.highlight}> New Year - new beginning </span> sale
                 </SectionHeading> */}
 
-                <SectionHeading subtitle="Limited Time Offer: Discounts that hit harder than leg day (+ Tax applicable)">
-                    <span className={styles.highlight}> Summer Sale - </span> Get Your Summer Body
+                <SectionHeading>
+                    Gym Membership at <span className={styles.highlight}>Phoenix Fitness – <strong>KANNAMANGALA</strong> Cross</span>
                 </SectionHeading>
 
 

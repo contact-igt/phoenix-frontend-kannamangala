@@ -3,24 +3,32 @@ import { useEffect } from "react";
 export default function useUTMSource() {
   useEffect(() => {
     try {
-      if (localStorage.getItem("utm_source")) return;
-
       const params = new URLSearchParams(window.location.search);
-      const source = params.get("utm_source");
+      const utmKeys = [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "utm_id",
+      ];
 
-      if (source) {
-        localStorage.setItem("utm_source", source);
-      } else {
+      utmKeys.forEach((key) => {
+        const value = params.get(key)?.trim();
+        if (value) localStorage.setItem(key, value);
+      });
+
+      if (!localStorage.getItem("utm_source")) {
         const referrer = document.referrer;
         if (referrer) {
           const hostname = new URL(referrer).hostname;
           localStorage.setItem("utm_source", hostname);
         } else {
-          localStorage.setItem("utm_source", "direct");
+          localStorage.setItem("utm_source", "website");
         }
       }
-    } catch (error) {
-      localStorage.setItem("utm_source", "direct");
+    } catch {
+      localStorage.setItem("utm_source", "website");
     }
   }, []);
 }
