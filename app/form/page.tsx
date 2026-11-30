@@ -36,7 +36,7 @@ export default function FormPage() {
                             Claim Your <span className="text-[#BB0D06]">Free Trial</span>
                         </h1>
                         <p className="mx-auto max-w-2xl text-base font-medium uppercase tracking-tight text-zinc-400 md:text-xl">
-                            Schedule your medical-grade BCA assessment and elite onboarding session.
+                            Schedule your medical-grade BCA assessment and elite onboarding session at Kannamangala.
                         </p>
                     </motion.div>
 
@@ -48,12 +48,12 @@ export default function FormPage() {
 
                     <div className="mt-14 grid grid-cols-1 gap-8 border-t border-zinc-900/50 pt-12 md:mt-20 md:grid-cols-3 md:gap-12 md:pt-16">
                         <div className="text-center">
-                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">5 Locations</h4>
-                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Across Bengaluru</p>
+                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">Kannamangala</h4>
+                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Bengaluru</p>
                         </div>
                         <div className="px-2 text-center md:border-x md:border-zinc-900/50 md:px-8">
-                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">Elite Support</h4>
-                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Expert BCA & Trainers</p>
+                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">7,500 sq.ft</h4>
+                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Elite Fitness Space</p>
                         </div>
                         <div className="text-center">
                             <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">Steam Rooms</h4>

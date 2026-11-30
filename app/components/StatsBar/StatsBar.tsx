@@ -11,7 +11,7 @@ export default function StatsBar() {
                 <div className={styles.content}>
                     <div className={styles.branding}>
                         <h2 className={styles.heading}>The #1 Rated Pride</h2>
-                        <p className={styles.subtext}>Bengaluru&apos;s elite fitness community since 2021.</p>
+                        <p className={styles.subtext}>Kannamangala&apos;s elite fitness community since 2021.</p>
                     </div>
                     
                     <div className={styles.stats}>

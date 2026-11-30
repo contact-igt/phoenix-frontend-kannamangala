@@ -46,7 +46,7 @@ export default function Footer() {
                         <h5 className={styles.sectionTitle}>Navigation</h5>
                         <ul className={styles.linksList}>
                             <li><a href="#locations" className={styles.link}>Our Branches</a></li>
-                            <li><a href="#pricing" className={styles.link}>2025 Offers</a></li>
+                            <li><a href="#pricing" className={styles.link}>Kannamangala Offers</a></li>
                             <li><a href="#transformations" className={styles.link}>Member Success</a></li>
                         </ul>
                     </div>

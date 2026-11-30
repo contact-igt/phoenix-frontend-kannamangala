@@ -30,7 +30,7 @@ export interface Transformation {
   poster?: string;
 }
 
-export const BRANCHES: Branch[] = [
+const LEGACY_BRANCHES: Branch[] = [
   {
     id: 'budegere',
     name: 'Budegere Cross',
@@ -112,6 +112,12 @@ export const BRANCHES: Branch[] = [
     ]
   }
 ];
+
+export const KANNAMANGALA_BRANCH: Branch = LEGACY_BRANCHES.find(
+  (branch) => branch.id === 'kannamangala'
+)!;
+
+export const BRANCHES: Branch[] = [KANNAMANGALA_BRANCH];
 
 export const GALLERY_IMAGES: GalleryImage[] = [
   { id: 1, category: 'Strength', url: '/assets/img13.jpg', title: 'Free Weights Zone' },

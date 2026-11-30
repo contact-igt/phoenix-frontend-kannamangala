@@ -11,7 +11,7 @@ const faqs = [
         answer: "BCA stands for Body Composition Analysis. We use medical-grade tech to track your muscle mass, body fat, and metabolic rate to customize your results."
     },
     {
-        question: "Is the Year-End Sale price inclusive of taxes?",
+        question: "Is the Summer Sale price inclusive of taxes?",
         answer: "No, all prices listed are exclusive of tax. 18% GST applies upon final checkout."
     },
     {

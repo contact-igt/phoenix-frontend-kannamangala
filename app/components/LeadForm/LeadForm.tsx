@@ -5,14 +5,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useSearchParams } from 'next/navigation';
-import { BRANCHES } from '@/app/data/constants';
+import { KANNAMANGALA_BRANCH } from '@/app/data/constants';
 import useUTMSource from '@/app/hooks/useUTMSource';
 import styles from './styles.module.css';
 
 const formSchema = z.object({
     name: z.string().min(2, { message: "Name must be at least 2 characters." }),
     phone: z.string().regex(/^[0-9]{10}$/, { message: "Phone number must be 10 digits." }),
-    branch: z.string().min(1, { message: "Please select a branch." }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -63,7 +62,7 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
             const payload = {
                 name: data.name.trim(),
                 mobile_number: `+91 ${data.phone}`,
-                branch: data.branch,
+                branch: KANNAMANGALA_BRANCH.name,
                 utm_source: localStorage.getItem("utm_source") || "website",
                 ip_address: ipData.ip,
             };
@@ -132,37 +131,17 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
                     )}
                 </div>
 
-                <div className={styles.inputRow}>
-                    <div className={styles.inputGroup}>
-                        <input
-                            {...register("phone")}
-                            type="tel"
-                            placeholder="PHONE"
-                            className={styles.input}
-                            disabled={isLoading}
-                        />
-                        {errors.phone && (
-                            <p className={styles.errorText}>{errors.phone.message}</p>
-                        )}
-                    </div>
-
-                    <div className={styles.inputGroup}>
-                        <select
-                            {...register("branch")}
-                            className={styles.select}
-                            disabled={isLoading}
-                        >
-                            <option value="">SELECT BRANCH</option>
-                            {BRANCHES.map((branch) => (
-                                <option key={branch.id} value={branch.name}>
-                                    {branch.name.toUpperCase()}
-                                </option>
-                            ))}
-                        </select>
-                        {errors.branch && (
-                            <p className={styles.errorText}>{errors.branch.message}</p>
-                        )}
-                    </div>
+                <div className={styles.inputGroup}>
+                    <input
+                        {...register("phone")}
+                        type="tel"
+                        placeholder="PHONE"
+                        className={styles.input}
+                        disabled={isLoading}
+                    />
+                    {errors.phone && (
+                        <p className={styles.errorText}>{errors.phone.message}</p>
+                    )}
                 </div>
 
                 <button
