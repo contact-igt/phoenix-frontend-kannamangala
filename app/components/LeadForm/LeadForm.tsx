@@ -55,12 +55,6 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
             setIsLoading(true);
             setSubmitError(null);
 
-            const appsScriptUrl = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
-
-            if (!appsScriptUrl) {
-                throw new Error("Lead form configuration is missing.");
-            }
-
             const utmValues = Object.fromEntries(
                 UTM_KEYS.map((key) => [
                     key,
@@ -74,12 +68,9 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
                 ...utmValues,
             };
 
-            const response = await fetch(appsScriptUrl, {
-                method: "POST",
-                headers: {
-                    // Apps Script still reads the JSON body, while text/plain avoids a CORS preflight request.
-                    "Content-Type": "text/plain;charset=utf-8",
-                },
+            const response = await fetch('/api/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
             });
 
