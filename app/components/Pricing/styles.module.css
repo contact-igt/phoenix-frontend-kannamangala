@@ -307,6 +307,18 @@
     display: flex;
     justify-content: center;
     margin-top: 4rem;
+    width: 100%;
+}
+
+.ctaWrapper > :global(div) {
+    width: min(100%, 28rem);
+}
+
+.ctaWrapper :global(a) {
+    width: 100%;
+    white-space: nowrap;
+    padding-left: clamp(1rem, 5vw, 3rem);
+    padding-right: clamp(1rem, 5vw, 3rem);
 }
 
 /* Keep cards stable in mobile/tablet grids where scale() can cause overflow */

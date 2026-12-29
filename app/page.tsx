@@ -15,6 +15,7 @@ import Locations from './components/Locations/Locations';
 import StatsBar from './components/StatsBar/StatsBar';
 import FAQ from './components/FAQ/FAQ';
 import useUTMSource from "./hooks/useUTMSource";
+import RaceExperience from './components/RaceExperience';
 // import FloatingCTA, { MobileStickyCTA } from './components/FloatingCTA';
 
 export default function Home() {
@@ -26,6 +27,8 @@ export default function Home() {
       <Hero />
 
       <Pricing />
+
+      <RaceExperience />
 
       <Transformations />
 
