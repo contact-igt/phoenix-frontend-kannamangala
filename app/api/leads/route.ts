@@ -7,12 +7,14 @@ export async function POST(request: Request) {
     const mobile = typeof data?.mobile_number === "string"
         ? data.mobile_number.replace(/\s/g, "")
         : "";
+    const allowedBranches = ["Budegere Cross", "Kannamangala", "Nallurhalli", "Yello Living (ITPL)", "Hope Farm"];
+    const branch = typeof data?.branch === "string" && allowedBranches.includes(data.branch) ? data.branch : "";
     const attribution = Object.fromEntries(UTM_FIELDS.map(field => [
         field, typeof data?.[field] === "string" ? data[field].trim().slice(0, 500) : "",
     ]));
 
-    if (name.length < 2 || name.length > 150 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+91\d{10}$/.test(mobile)) {
-        return Response.json({ message: "Enter a valid name, email, and mobile number." }, { status: 400 });
+    if (name.length < 2 || name.length > 150 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+91\d{10}$/.test(mobile) || !branch) {
+        return Response.json({ message: "Enter valid contact details and select a branch." }, { status: 400 });
     }
 
     const apiBaseUrl = process.env.PHOENIX_LEADS_API_BASE_URL ??
@@ -33,7 +35,7 @@ export async function POST(request: Request) {
                 name,
                 email,
                 mobile_number: mobile,
-                branch: "Kannamangala",
+                branch,
                 ...attribution,
                 utm_source: attribution.utm_source || "website",
             }),
