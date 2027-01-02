@@ -12,6 +12,7 @@ const formSchema = z.object({
     name: z.string().min(2, { message: "Name must be at least 2 characters." }),
     email: z.string().trim().email({ message: "Enter a valid email address." }).max(254),
     phone: z.string().regex(/^[0-9]{10}$/, { message: "Phone number must be 10 digits." }),
+    branch: z.enum(['Budegere Cross', 'Kannamangala', 'Nallurhalli', 'Yello Living (ITPL)', 'Hope Farm'], { message: "Please select a branch." }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -67,6 +68,7 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
                 name: data.name.trim(),
                 email: data.email.trim(),
                 mobile_number: `+91${data.phone}`,
+                branch: data.branch,
                 ...utmValues,
             };
 
@@ -155,6 +157,24 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
                     {errors.phone && (
                         <p className={styles.errorText}>{errors.phone.message}</p>
                     )}
+                </div>
+
+                <div className={styles.inputGroup}>
+                    <label className={styles.fieldLabel} htmlFor="lead-branch">PREFERRED BRANCH</label>
+                    <select
+                        id="lead-branch"
+                        {...register("branch")}
+                        className={styles.select}
+                        defaultValue="Kannamangala"
+                        disabled={isLoading}
+                    >
+                        <option value="Budegere Cross">Budegere Cross</option>
+                        <option value="Kannamangala">Kannamangala</option>
+                        <option value="Nallurhalli">Nallurhalli</option>
+                        <option value="Yello Living (ITPL)">Yello Living (ITPL)</option>
+                        <option value="Hope Farm">Hope Farm</option>
+                    </select>
+                    {errors.branch && <p className={styles.errorText}>{errors.branch.message}</p>}
                 </div>
 
                 <button
